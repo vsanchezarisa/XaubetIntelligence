@@ -62,9 +62,17 @@ Para garantizar la reproducibilidad y evitar conflictos entre versiones de libre
    ```
 
 3. **Activar el entorno virtual:**
-   * En Windows (CMD/PowerShell):
+   * En Windows (CMD):
      ```bash
-     venv\Scripts\activate
+     venv\Scripts\activate.bat
+     ```
+   * En Windows (PowerShell):
+     ```bash
+     .\venv\Scripts\Activate.ps1
+     ```
+     Si da error de permisos, ejecutar antes:
+      ```bash
+     Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
      ```
    * En Mac/Linux:
      ```bash
@@ -73,6 +81,7 @@ Para garantizar la reproducibilidad y evitar conflictos entre versiones de libre
 
 4. **Instalar las dependencias:**
    ```bash
+   python -m pip install --upgrade pip
    python -m pip install -r app/requirements.txt
    ```
 
