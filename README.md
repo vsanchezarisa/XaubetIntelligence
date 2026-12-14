@@ -73,7 +73,7 @@ Para garantizar la reproducibilidad y evitar conflictos entre versiones de libre
 
 4. **Instalar las dependencias:**
    ```bash
-   pip install -r app/requirements.txt
+   python -m pip install -r app/requirements.txt
    ```
 
 5. **Ejecutar la plataforma:**
