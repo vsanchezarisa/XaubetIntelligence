@@ -93,4 +93,26 @@ Para garantizar la reproducibilidad y evitar conflictos entre versiones de libre
 💡 Nota: Si es la primera vez que ejecutas Streamlit en tu equipo, la consola te pedirá un correo electrónico. Simplemente presiona la tecla Enter para dejarlo en blanco y saltar ese paso. Se abrirá automáticamente una pestaña en tu navegador web (típicamente en `http://localhost:8501`) con la aplicación funcionando.
 
 ---
+
+## 🖥️ Funcionalidades de la Plataforma
+
+La aplicación web está dividida en tres módulos principales diseñados para cubrir todo el flujo de trabajo, desde la simulación de casos concretos hasta la automatización de campañas reales de retención:
+
+### 1. 🎯 Simulador Individual
+Permite simular el perfil de cualquier socio modificando sus características en tiempo real desde el panel lateral (**Edad**, **Días sin venir**, **Ubicación**, **Total de visitas** y **Tipo de Cuota**) para evaluar instantáneamente su probabilidad de baja mediante un indicador visual (*Riesgo de Baja Real*).
+* **Acción condicional por IA:** Si el riesgo calculado supera el **65%**, la plataforma activa el plan de recuperación inmediata y habilita el botón para generar un correo personalizado de rescate.
+* **Personalización del mensaje:** Desde el panel de configuración de la IA se puede ajustar el **tono del mensaje** (por ejemplo, *Formal y directo* o *Urgente e incentivador*) y el **incentivo a ofrecer** (como una *Sesión gratis con entrenador* o un *15% de descuento el próximo mes*).
+
+### 2. 📁 Carga Masiva (Análisis por Lotes)
+Orientado al uso real en producción, este módulo permite cargar un archivo `.csv` con la base de datos completa de socios del centro deportivo.
+* **Validación y procesamiento:** Al subir el archivo, se muestra una vista previa de los primeros registros para verificar que la estructura es correcta antes de procesar toda la tabla con el modelo predictivo.
+* **Visualización de resultados:** Tras el cálculo, la aplicación genera una tabla con la probabilidad de baja y el estado asignado a cada usuario, acompañada de un gráfico circular interactivo (*Distribución de Riesgos Real*) que resume el porcentaje de socios en estado **Seguro**, **Riesgo Moderado** y **Riesgo Crítico**.
+* **Exportación:** Permite descargar directamente la lista filtrada de rescate en formato `.csv` (`socios_criticos.csv`).
+
+### 3. ✉️ Automatización de Rescate (Generador Masivo de Emails)
+Cierra el ciclo conectando la predicción con la acción comercial automatizada.
+* **Generación por lotes:** Se carga el archivo `.csv` de socios en riesgo crítico descargado en el paso anterior y el motor de IA local redacta de forma automática un correo personalizado para cada uno de ellos, aplicando el tono y la oferta seleccionados en la barra lateral.
+* **Descarga del reporte:** Una vez finalizada la generación, se muestran los correos en pantalla y se pueden exportar en un archivo descargable listo para su uso en campañas de envío.
+
+---
 *Proyecto desarrollado como Trabajo Final del curso de IA y Big Data.*
