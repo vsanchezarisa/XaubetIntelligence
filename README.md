@@ -78,7 +78,7 @@ Para garantizar la reproducibilidad y evitar conflictos entre versiones de libre
 
 5. **Ejecutar la plataforma:**
    ```bash
-   streamlit run app/app_retencion.py
+   python -m streamlit run app/app_retencion.py
    ```
 
 💡 Nota: Si es la primera vez que ejecutas Streamlit en tu equipo, la consola te pedirá un correo electrónico. Simplemente presiona la tecla Enter para dejarlo en blanco y saltar ese paso. Se abrirá automáticamente una pestaña en tu navegador web (típicamente en `http://localhost:8501`) con la aplicación funcionando.
